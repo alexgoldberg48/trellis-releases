@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "build": "109",
-  "sha256": "23c6908e90d4e8bc7eca35686e9f539533c3874b3820f46059798e0189dc4dcc",
-  "url": "https://github.com/alexgoldberg48/trellis-releases/releases/download/v1.0.0-beta.109/Trellis-1.0.0-109.dmg",
-  "notes": "Trellis 1.0.0 beta 109 for Apple silicon and macOS 14 or later\n\n- The installer no longer includes the build Mac’s user folder or project path in Finder background metadata.\n- Release checks now detect additional path formats in disk images.\n\nIf you kept a previous installer, discard that DMG and download the new one. Your library and agent permissions stay unchanged.\n"
+  "build": "110",
+  "sha256": "873ca62b1b3f987d03146a530e9fe6cf1fa3429f2faa1bde42ba5389deeea838",
+  "url": "https://github.com/alexgoldberg48/trellis-releases/releases/download/v1.0.0-beta.110/Trellis-1.0.0-110.dmg",
+  "notes": "Ask uses local version history to list the latest additions in the selected pillar or across all pillars. Try “What are the last 5 items added?” Edits to older notes do not count as new additions.\n\nReview now shows pending captures. Library identifies saved items with candidate status. This update preserves existing notes and their status.\n"
 }
