@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Connect notes, trace decisions and give desktop agents context from a local Trellis library on your Mac.">
+  <title>Trellis — A knowledge graph for Mac</title>
+  <link rel="icon" href="./icon.png">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="./icon.png" alt="" width="38" height="38">Trellis</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a><a href="#install">Install</a><a href="#agents">Agents</a><a href="#privacy">Privacy</a><a href="#release">Releases</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="label"><span class="live"></span> Public beta · v1.0.0</p>
+        <h1>One memory<br>for <em>your agents.</em></h1>
+        <p class="lead">Connect notes, sources and decisions on your Mac. Give each AI agent access to the knowledge you choose.</p>
+        <a class="cta" id="download" href="https://github.com/alexgoldberg48/trellis-releases/releases/download/v1.0.0-beta.109/Trellis-1.0.0-109.dmg">Download for Mac ↓</a>
+        <p class="small">macOS 14+ · Apple Silicon · Build 109</p>
+      </div>
+      <figure aria-label="Interactive sample knowledge graph">
+        <div class="label"><span><i></i> Field notes</span><span>Select a note</span></div>
+        <div id="graph" role="group" aria-label="Select a note to highlight its links"></div>
+        <figcaption>
+          <strong id="title">Select a note to explore its links.</strong>
+          <span id="excerpt" aria-live="polite">The interactive preview requires JavaScript.</span>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="features">
+      <p class="label">Inside Trellis</p>
+      <h2>One project, three views</h2>
+      <p class="intro">Follow a meadow restoration project from the first field note to the next site visit. Select a screenshot for a closer look.</p>
+      <article>
+        <div><b>01 / Library</b><h3>Find a field note</h3>
+        <p>Search titles and note text, or filter by type. Each row shows which pillar owns the note.</p>
+        <p>Open Meadow restoration to read the trial plan, edit it or check its history.</p></div>
+        <a href="./library.jpg"><img src="./library.jpg" width="1720" height="1142" loading="lazy" alt="Library with a search field, a type filter and field notes grouped by their pillar labels"></a>
+      </article>
+      <article>
+        <div><b>02 / Explore</b><h3>Follow the links</h3>
+        <p>Rotate the 3D graph to see how field observations connect to research and project plans.</p>
+        <p>Select a node to inspect its neighbors. Switch to Topics to browse the hierarchy.</p></div>
+        <a href="./explore.jpg"><img src="./explore.jpg" width="1720" height="1142" loading="lazy" alt="Explore graph with 19 nodes and 32 links across Field Notes, Projects and Research"></a>
+      </article>
+      <article>
+        <div><b>03 / Ask</b><h3>Talk to your notes</h3>
+        <p>Ask “What items did we add today?” and follow up with “And yesterday?” Select a model and effort level where available. Open History to search, resume or delete chats.</p>
+        <p>Use an installed agent CLI, Apple Intelligence or an OpenAI-compatible API. This example uses Apple Intelligence on the Mac.</p></div>
+        <a href="./ask101.jpg"><img src="./ask101.jpg" width="1720" height="1142" loading="lazy" alt="Ask with the Meadow restoration note selected and a summary from Apple Intelligence"></a>
+      </article>
+    </section>
+    <section id="install" class="row">
+      <div><p class="label">macOS / Beta 109</p><h2>Install Trellis</h2><a href="./light.jpg"><img src="./light.jpg" loading="lazy" alt="Finder shows the Trellis app and an arrow to the Applications folder"></a></div>
+      <div><p>Back up your library before you try the beta.</p>
+        <ol><li><a href="https://github.com/alexgoldberg48/trellis-releases/releases/download/v1.0.0-beta.109/Trellis-1.0.0-109.dmg">Download the disk image</a> and open it.</li>
+        <li>Drag Trellis to Applications.</li>
+        <li>Open Trellis. It opens your existing library or creates one with a Personal pillar.</li></ol>
+        <p>Already have Trellis? Turn on <strong>Receive beta releases</strong> in Settings. Choose <strong>Check for Updates</strong> to update now. Build 100 has automatic checks off by default. From build 101, Trellis checks at launch and every 24 hours if automatic checks are on.</p>
+        <a href="#help">Installation help →</a>
+      </div>
+    </section>
+    <section id="agents" class="row">
+      <div><p class="label">01 / Desktop agents</p><h2>Bring notes into the conversation.</h2></div>
+      <div>
+        <p>Open <strong>Settings → Agent Connections</strong>. Choose a pillar and an access level. Click <strong>Connect all detected clients</strong> and review the file list.</p>
+        <p>Trellis installs a global skill and registers a local Model Context Protocol (MCP) server. Restart each client and approve the connection if necessary.</p>
+        <details>
+          <summary>Claude Code</summary>
+          <p>The user-level connection works across projects. You can also add a short reminder to your personal instructions.</p>
+        </details>
+        <details>
+          <summary>Codex / ChatGPT desktop</summary>
+          <p>If ChatGPT desktop shares the Codex host, both clients use the same entry. This local server does not work as a remote ChatGPT connector.</p>
+        </details>
+        <details>
+          <summary>Cursor / Grok Build</summary>
+          <p>The Agents Window and Cursor share one configuration. Select Grok Build Terminal separately if you use the terminal interface.</p>
+        </details>
+      </div>
+    </section>
+    <section id="privacy" class="row">
+      <div><p class="label">02 / Privacy</p><h2>What leaves your Mac?</h2></div>
+      <div>
+        <p>Trellis stores notes in your library. A cloud drive or backup service can copy those files if you select a folder it syncs.</p>
+        <p>Trellis saves new Ask chats on this Mac for each library. When you ask a model, Trellis sends your question, recent messages and relevant note text to that provider. Use Apple Intelligence or Local search to keep that text on your Mac.</p>
+        <p>New connections default to Read, capture and update. Agents can read, add and edit notes in the selected pillar. Choose Read only or Read and capture for less access. Existing connections keep their permissions. A client can send note text to its model provider. Check the client’s permissions and data policy first. Keep confidential notes in a pillar without agent access.</p>
+        <p>Trellis checks GitHub for updates at launch and every 24 hours by default. You can turn off these checks in Settings. The request does not include notes.</p>
+        <p>This preview uses sample data. The site requests release details from this domain. The web host can log requests. A download may open a separate file host.</p>
+      </div>
+    </section>
+    <section id="help" class="row">
+      <div><p class="label">03 / Help</p><h2>Setup &amp; fixes</h2></div>
+      <div>
+        <details>
+          <summary>How do I start?</summary>
+          <p>Check About This Mac for an Apple Silicon chip and macOS 14 or later. Install Trellis in Applications. Open Trellis to access your library. You can use Trellis without an agent.</p>
+        </details>
+        <details>
+          <summary>macOS cannot verify the app</summary>
+          <p>Keep the macOS security checks on. Download a fresh copy from this page. Compare its SHA-256 with the release below. Stop if the values differ or the warning persists.</p>
+        </details>
+        <details>
+          <summary>The agent cannot find my notes</summary>
+          <p>Check that the app and agent use the same library. Verify the server path and pillar. Restart the client. Check its MCP list for <code>trellis</code>. Ask the agent to call <code>trellis_route</code> with a known topic.</p>
+        </details>
+        <details id="uninstall">
+          <summary>How do I uninstall agent integrations?</summary>
+          <p>Before you delete the app, open Settings → Agent Connections. Select Disconnect all managed clients. This affects all clients that share each configuration.</p>
+          <p>Remove any Trellis instructions you added. Restart each client and check its MCP list. Disconnect does not erase prior chats or your library.</p>
+          <p>To uninstall Trellis, quit the app and move it to the Trash. Keep a backup of your library.</p>
+        </details>
+      </div>
+    </section>
+    <section class="row" id="release">
+      <div><p class="label">04 / macOS</p><h2>Release notes</h2></div>
+      <div aria-live="polite">
+        <p id="status">Release details are not yet available.</p>
+        <noscript>Enable JavaScript to check for a download.</noscript>
+        <div id="release-data" hidden>
+          <p id="notes"></p>
+          <p class="small">SHA-256<br><code id="hash"></code></p>
+          <a id="package" class="cta">Download for Mac ↓</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><a href="https://github.com/alexgoldberg48/trellis-releases/releases">GitHub Releases ↗</a> <a href="#">Back to top ↑</a></footer>
+</body>
+</html>
